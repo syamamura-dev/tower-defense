@@ -1,0 +1,2 @@
+# どのPCで作業しても 改行コードを LF にそろえる
+* text=auto eol=lf

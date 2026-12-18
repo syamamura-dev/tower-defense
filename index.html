@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e9">
+  <title>ぽかぽかガーデン</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="world.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="garden.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">🌻</span><div>
+        <h1>ぽかぽかガーデン</h1>
+        <p>タネの ほうだいで、たいせつな にわを まもろう！</p>
+      </div></div>
+      <div class="stats" aria-label="ゲームの ようす">
+        <div id="wave-box"><span aria-hidden="true">🌊</span><p>ウェーブ<strong id="wave">0 / 10</strong></p></div>
+        <div id="life-box"><span aria-hidden="true">💛</span><p>ライフ<strong id="life">20</strong></p></div>
+        <div id="coin-box"><span aria-hidden="true">🪙</span><p>コイン<strong id="coins">150</strong></p></div>
+        <button type="button" id="sound" class="sound" aria-pressed="true" aria-label="おと">🔊</button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="field-panel" aria-labelledby="field-title">
+        <div class="field-head">
+          <h2 id="field-title"><span aria-hidden="true">🌿</span> ひだまりの にわ</h2>
+          <span class="chips"><span id="level" class="chip"></span><span id="phase" class="phase">じゅんび中</span></span>
+        </div>
+        <div class="stage">
+        <div class="board" id="board">
+          <canvas id="garden" width="960" height="570" role="img" aria-label="左の いりぐちから 右の おうちへ、てきが 土の みちを すすみます。" inert></canvas>
+          <div class="pads" id="pads" inert></div>
+          <div class="banner" id="banner" aria-hidden="true"></div>
+          <div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+            <div class="card">
+              <span class="card-icon" aria-hidden="true">🌻</span>
+              <h2 id="intro-title">むずかしさを えらんでね</h2>
+              <div class="levels" id="levels"></div>
+            </div>
+          </div>
+          <div class="overlay" id="result" hidden>
+            <div class="card">
+              <span id="result-icon" class="card-icon" aria-hidden="true"></span>
+              <h2 id="result-title"></h2>
+              <p id="result-stars" class="stars"></p>
+              <p id="result-text"></p>
+              <div class="card-buttons">
+                <button type="button" class="primary" id="retry">もういちど あそぶ</button>
+                <button type="button" class="secondary" id="change">むずかしさを かえる</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- えらんだ場所の そばに出る パネル（スマホでは 盤面の下） -->
+        <div class="action" id="action" hidden role="dialog" aria-labelledby="action-title">
+          <div class="action-head">
+            <span id="action-icon" class="action-icon" aria-hidden="true"></span>
+            <div><strong id="action-title"></strong><small id="action-text"></small></div>
+            <button type="button" id="action-close" class="close" aria-label="とじる">✕</button>
+          </div>
+          <div class="action-buttons">
+            <button type="button" id="action-main" class="primary"></button>
+            <button type="button" id="action-sell" class="secondary"></button>
+          </div>
+        </div>
+        </div>
+        <div class="field-foot">
+          <span><i class="legend-pad"></i> ほうだいを おける ばしょ</span>
+          <span><i class="legend-path"></i> てきが とおる みち</span>
+        </div>
+      </section>
+      <aside class="control-panel" id="controls" aria-labelledby="shop-title" inert>
+        <h2 id="shop-title"><span aria-hidden="true">🧺</span> ほうだいを えらぶ</h2>
+        <ol class="steps">
+          <li><b>①</b> ほうだいを えらぶ</li>
+          <li><b>②</b> にわの「＋」を タップ</li>
+          <li><b>③</b> もういちど タップで おく</li>
+        </ol>
+        <div id="shop" class="shop"></div>
+        <div class="next" aria-live="polite">
+          <h3 id="next-title">つぎに くる てき</h3>
+          <ul id="next" class="next-list"></ul>
+        </div>
+        <p id="message" class="message" role="status">にわの「＋」を タップして ほうだいを おこう！</p>
+        <button type="button" id="start" class="primary start">▶ ウェーブ 1 を はじめる</button>
+      </aside>
+    </div>
+    <section class="help" aria-labelledby="help-title">
+      <h2 id="help-title"><span aria-hidden="true">💡</span> あそびかた</h2>
+      <ul class="tips">
+        <li><b>🌱 マメほう</b>… すばやく れんしゃ。はやい「ぴょん」に つよい。かたい てきは にがて。</li>
+        <li><b>🍓 ベリーほう</b>… おちた ところで ばくはつ。かたい「かちかち」にも きく。はやい てきには あたりにくい。</li>
+        <li><b>💧 しずくほう</b>… てきを おそくする。ベリーが あたりやすく なるよ。</li>
+        <li><b>⭐ つよくする</b>… おいた ほうだいを タップすると、レベル3まで つよく できるよ。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
